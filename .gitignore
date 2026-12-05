@@ -1,0 +1,25 @@
+# Dependências do Composer
+/vendor/
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# Configurações locais
+.phpunit.result.cache
+
+# IDEs
+.idea/
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Arquivos temporários
+*.tmp
+*.temp
