@@ -8,7 +8,7 @@ function ObterDados($nome = '') {
     // Consulta GraphQL
     $query = '
         query ($nome: String, $pagina: Int) {
-            Page(page: $pagina, perPage: 70) {
+            Page(page: $pagina, perPage: 50) {
                 media(search: $nome, sort: POPULARITY_DESC) {
                     id
                     title {

@@ -7,14 +7,14 @@
 }
 
 :root {
-    --background: #0d0d14;
-    --surface: #171722;
-    --surface-hover: #202030;
+    --background: #101011;
+    --surface: #22171d;
+    --surface-hover: #38386b;
     --primary: #9565f5;
     --primary-hover: #aa82ff;
-    --text: #f4f2fa;
+    --text: #8B5CF6;
     --muted: #9291a3;
-    --border: #292838;
+    --border: #b66aa9;
 }
 
 body {
@@ -87,9 +87,9 @@ nav a.active {
     border-radius: 18px;
 
     background:
-        linear-gradient(90deg, #171326 0%, #211638 60%, #30204c 100%);
+        linear-gradient(90deg, #161516 0%, #4e0843 70%, #0e010a 100%);
 
-    border: 1px solid #392b53;
+    border: 1px solid var(--border) ;
 }
 
 .tag,
@@ -111,7 +111,7 @@ nav a.active {
 }
 
 .hero p {
-    color: #b4afc5;
+    color: #6c6ce2;
     line-height: 1.7;
     max-width: 500px;
 }

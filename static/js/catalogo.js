@@ -60,6 +60,7 @@ async function obterAnimes(nome = '') {
 function exibirAnimes(animes) {
 
     catalogo.innerHTML = '';
+    const fragment=document.createDocumentFragment();
 
     animes.forEach(anime => {
 
@@ -115,7 +116,7 @@ function exibirAnimes(animes) {
 
         card.append(imagem, conteudo);
 
-        catalogo.appendChild(card);
+        fragment.appendChild(card);
 
         card.addEventListener("click",function(){
                                         
@@ -133,6 +134,8 @@ function exibirAnimes(animes) {
                     window.open(url,'_blank','noopener,noreferrer')
           });
     });
+    catalogo.appendChild(fragment);
+
 
 }
 
@@ -147,8 +150,6 @@ formPesquisa.addEventListener('submit', function(event) {
 
 
 // Carrega os populares ao abrir a página
-document.addEventListener('DOMContentLoaded', function() {
 
-    obterAnimes();
 
-});
+obterAnimes();
