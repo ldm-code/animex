@@ -13,8 +13,9 @@
     --primary: #9565f5;
     --primary-hover: #aa82ff;
     --text: #8B5CF6;
-    --muted: #9291a3;
+    --muted: #B57EDC;
     --border: #b66aa9;
+    
 }
 
 body {
@@ -47,7 +48,7 @@ body {
     width: 0;
     background-color: var(--surface-hover);
     border-color: var(--border);
-    animation: carregar 1.5s  ease-in-out  1 forwards;
+    animation: carregar 0.5s  ease-in-out  1 forwards;
 }
 
 @keyframes carregar {
@@ -62,6 +63,7 @@ body {
     background: #11111a;
     border-bottom: 1px solid var(--border);
     padding: 22px 0;
+    animation: pulse 5s infinite;
 }
 
 .header-content {
@@ -72,7 +74,7 @@ body {
 }
 
 .logo {
-    color: var(--text);
+    color: var(--primary);
     text-decoration: none;
     font-size: 22px;
     font-weight: bold;
@@ -89,19 +91,33 @@ nav {
 }
 
 nav a {
-    color: var(--muted);
+    color: var(--primary);
+    display: inline-block;
     text-decoration: none;
     font-size: 14px;
+    animation: pulsar 3s infinite;
     transition: 0.2s;
-}
 
+}
 nav a:hover,
 nav a.active {
-    color: var(--primary);
+    color: var(--border);
+    transform: translateY(-2px);
 }
 
+@keyframes pulsar{
+     0%{
+        color: var(--muted);
+    }
+    50%{
+       color: var(--border);
+    }
+    100%{
+        color: var(--muted);
+    }
+}
 .user-area {
-    color: var(--muted);
+    color: var(--primary);
     font-size: 13px;
 }
 
@@ -120,7 +136,7 @@ nav a.active {
 
 .tag,
 .section-label {
-    color: var(--primary);
+    color: var(--muted);
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 2px;
@@ -137,7 +153,7 @@ nav a.active {
 }
 
 .hero p {
-    color: #6c6ce2;
+    color: var(--muted);
     line-height: 1.7;
     max-width: 500px;
 }
@@ -191,7 +207,7 @@ nav a.active {
 
 .search-box button {
     background: var(--primary);
-    color: white;
+    color: rgb(255, 255, 255);
     border: none;
     border-radius: 9px;
     padding: 0 25px;
@@ -296,6 +312,7 @@ footer {
     padding: 25px;
     color: var(--muted);
     font-size: 12px;
+    animation: pulse 5s infinite;
 }
 
 /* RESPONSIVIDADE */

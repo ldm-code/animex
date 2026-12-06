@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://m.media-amazon.com/images/I/81Yb6FQkTSL.png" type="image/x-icon">
+    <title>Animex | Catálogo</title>
+
+    <link rel="stylesheet" href="static/css/catalogo.css">
+
+    <script src="static/js/catalogo_manga.js" defer></script>
+    <script src="static/js/redirect.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+
+                <span>Animex</span> 
+            
+                    <nav class="telas">
+                              <a href="../anime-api/catalogo.html">Pesquisar por Animes</a>
+                              <a href="../anime-api/catalogo_manga.html">Pesquisar por Mangás</a>
+                    </nav>
+            <div class="user-area">
+                <span>Minha biblioteca</span>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="hero-content">
+                <span class="tag">SUA BIBLIOTECA DE ANIMES E MANGÁS</span>
+
+                <h1>Explore seu próximo <span>universo.</span></h1>
+
+                <p>
+                    Descubra novos animes, explore histórias
+                    e organize suas obras favoritas.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="catalog">
+
+            <div class="catalog-header">
+
+                <div>
+                    <span class="section-label">DESCUBRA</span>
+                    <h2>Catálogo de Mangás</h2>
+                    <p>Explore os mangás mais populares.</p>
+                </div>
+
+            </div>
+
+            <form id="formPesquisa" class="search-box">
+
+                <input
+                    type="search"
+                    id="campoPesquisa"
+                    placeholder="Pesquise pelo nome do mangá..."
+                    autocomplete="off"
+                >
+
+                <button type="submit">
+                    Pesquisar
+                </button>
+
+            </form>
+
+            <div id="mensagem" class="message" aria-live="polite"></div>
+
+            <div id="catalogoAnimes" class="anime-grid"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Animex © 2026 - Desenvolvido para amantes de animes e mangás.</p>
+    </footer>
+
+</body>
+</html>
