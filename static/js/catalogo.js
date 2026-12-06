@@ -5,10 +5,14 @@ const campoPesquisa = document.getElementById('campoPesquisa');
 const catalogo = document.getElementById('catalogoAnimes');
 const mensagem = document.getElementById('mensagem');
 
-// Busca os animes no PHP
 async function obterAnimes(nome = '') {
 
-    mensagem.textContent = 'Carregando animes...';
+    const span = document.createElement('span');
+    span.classList.add('load');
+
+    mensagem.innerHTML = '';
+    mensagem.appendChild(span);
+
     catalogo.innerHTML = '';
 
     try {
@@ -27,34 +31,33 @@ async function obterAnimes(nome = '') {
             throw new Error('Erro ao consultar o catálogo.');
         }
 
-          const texto = await resposta.text();
-
-
-
-          const dados = JSON.parse(texto);
-
- 
+        const texto = await resposta.text();
+        const dados = JSON.parse(texto);
+        
         if (dados.erro) {
             throw new Error(dados.erro);
         }
-
-        mensagem.textContent = '';
-
+        
         if (!dados.data || dados.data.length === 0) {
-            mensagem.textContent = 'Nenhum anime encontrado.';
+            alert('Nenhum anime encontrado.');
             return;
         }
+
 
         exibirAnimes(dados.data);
 
     } catch (erro) {
 
-        mensagem.textContent = erro.message;
+        console.log(erro.message);
+
+    } finally {
+         
+        mensagem.innerHTML = '';
+    
 
     }
 
 }
-
 
 // Monta os cards dos animes
 function exibirAnimes(animes) {

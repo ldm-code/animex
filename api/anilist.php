@@ -9,7 +9,8 @@ function ObterDados($nome = '') {
     $query = '
         query ($nome: String, $pagina: Int) {
             Page(page: $pagina, perPage: 50) {
-                media(search: $nome, sort: POPULARITY_DESC) {
+                media(search: $nome, sort: POPULARITY_DESC, type: ANIME,  format: TV
+) {
                     id
                     title {
                         romaji
@@ -22,6 +23,16 @@ function ObterDados($nome = '') {
                     episodes
                     averageScore
                     status
+                    relations {
+                    edges {
+                        relationType
+                        node {
+                            id
+                            type
+                        }
+
+                    }
+                }
                 }
             }
         }
@@ -93,6 +104,17 @@ function ObterDados($nome = '') {
     $resultado = [];
 
     foreach ($animes as $anime) {
+
+        $continuacao=false;
+        foreach ($anime['relations']['edges'] ?? [] as $relacao){
+                    if ($relacao['relationType'] === 'PARENT') {
+                        $continuacao = true;
+                        break;
+                    }
+        }
+        if ($continuacao){
+                continue;
+        }
 
         $resultado[] = [
             'mal_id' => $anime['id'],

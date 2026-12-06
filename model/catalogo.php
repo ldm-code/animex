@@ -19,3 +19,4 @@ if (isset($dados['erro'])) {
 }
 
 echo json_encode($dados);
+?>

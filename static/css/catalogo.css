@@ -31,7 +31,33 @@ body {
 }
 
 /* HEADER */
+.load{
+  display: inline-block;
+  width: 100%;
+  height: 10px;
+  background-color: #e0e0e0;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+.load:after{
+    content:"";
+    display: block;
+    height: 100%;
+    width: 0;
+    background-color: var(--surface-hover);
+    border-color: var(--border);
+    animation: carregar 1.5s  ease-in-out  1 forwards;
+}
 
+@keyframes carregar {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
 .header {
     background: #11111a;
     border-bottom: 1px solid var(--border);
@@ -85,11 +111,11 @@ nav a.active {
     margin-top: 45px;
     padding: 65px 55px;
     border-radius: 18px;
-
     background:
         linear-gradient(90deg, #161516 0%, #4e0843 70%, #0e010a 100%);
 
     border: 1px solid var(--border) ;
+    animation: pulse 5s infinite;
 }
 
 .tag,
@@ -155,10 +181,12 @@ nav a.active {
     color: var(--text);
     outline: none;
     font-size: 14px;
+    animation: pulse 5s infinite;
 }
 
 .search-box input:focus {
     border-color: var(--primary);
+    animation: pulse 5s infinite;
 }
 
 .search-box button {
@@ -191,12 +219,25 @@ nav a.active {
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
+    animation: pulse 5s infinite;
     transition: transform 0.25s, border-color 0.25s;
 }
 
 .anime-card:hover {
     transform: translateY(-6px);
     border-color: var(--primary);
+    animation: pulse 5s infinite;
+}
+@keyframes pulse{
+    0%{
+        border-color: var(--border);
+    }
+    50%{
+        border-color: var(--surface-hover);
+    }
+    100%{
+         border-color: var(--border);
+    }
 }
 
 .anime-card img {
