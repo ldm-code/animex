@@ -48,7 +48,7 @@ body {
     width: 0;
     background-color: var(--surface-hover);
     border-color: var(--border);
-    animation: carregar 0.5s  ease-in-out  1 forwards;
+    animation: carregar 1.5s  ease-in-out  1 forwards;
 }
 
 @keyframes carregar {
