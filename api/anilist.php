@@ -34,7 +34,7 @@ function ObterCatalogoAniList($nome, $tipo, $campoQuantidade) {
     }
 
     $url = 'https://graphql.anilist.co';
-    $paginas = 4;
+    $paginas = trim($nome) !== '' ? 1 : 4;
 
     // Filtro adicional somente para animes
     $formato = $tipo === 'ANIME' ? ', format: TV' : '';
@@ -79,12 +79,14 @@ function ObterCatalogoAniList($nome, $tipo, $campoQuantidade) {
     $resultado = [];
 
     for ($pagina = 1; $pagina <= $paginas; $pagina++) {
-
-        // Parâmetros da consulta
-        $variaveis = [
-            'nome' => trim($nome) !== '' ? trim($nome) : null,
-            'pagina' => $pagina
-        ];
+       
+      
+            // Parâmetros da consulta
+            $variaveis = [
+                'nome' => trim($nome) !== '' ? trim($nome) : null,
+                'pagina' => $pagina
+                ];
+                
 
         // Monta o corpo da requisição
         $corpo = json_encode([
@@ -153,11 +155,11 @@ function ObterCatalogoAniList($nome, $tipo, $campoQuantidade) {
 
         // Recupera os resultados da página atual
         $animes = $dados['data']['Page']['media'] ?? [];
-
+        
         // Percorre os registros recebidos
         foreach ($animes as $anime) {
 
-            // Verifica se é uma continuação
+                // Verifica se é uma continuação
             $continuacao = false;
 
             foreach ($anime['relations']['edges'] ?? [] as $relacao) {

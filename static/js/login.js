@@ -1,5 +1,4 @@
 const formLogin = document.getElementById('formLogin');
-
 async function login(event) {
 
     event.preventDefault();
